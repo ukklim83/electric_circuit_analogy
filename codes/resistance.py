@@ -27,7 +27,9 @@ def rectangular(w, h, n):
     f = lambda n: (1 / (n**5)) * np.tanh(n * np.pi * w / (2 * h))
     g = lambda n: sum([f(i) for i in range(1, n, 2)])
     
-    alpha = 12 * (w / h) * (1 - (h / w) * ((192 / np.pi**5) * g(n)))
+    # R_H = alpha * mu * L / A^2 with alpha = 12 (w/h) / [1 - (h/w)(192/pi^5) sum tanh(...)/n^5]
+    # (Bruus 2008; Mortensen et al. 2005). Square channel: alpha ~ 28.45.
+    alpha = 12 * (w / h) / (1 - (h / w) * ((192 / np.pi**5) * g(n)))
     area = w * h
     return alpha, area
 

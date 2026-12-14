@@ -304,3 +304,21 @@ calculations to the same shared driver and solver.
   or `--maxiter` for test runs.
 - Run `python electric_analogy_programming.py --help` to view the exact options
   supported by the current version.
+
+## Changelog
+
+### v1.0.2
+
+- Fixed the rectangular-channel hydraulic resistance factor in
+  `codes/resistance.py` (`rectangular()`) and in the local copy in
+  `analytic_validation/analytic_validation_script.py`. The series correction
+  term now divides instead of multiplies:
+  `alpha = 12 (w/h) / [1 - (h/w)(192/pi^5) sum tanh(n pi w / 2h)/n^5]`
+  (Bruus 2008; Mortensen et al. 2005). For a square channel `alpha` is now
+  28.45 (exact Hagen-Poiseuille series) instead of 5.06.
+- Scope: every channel in a network has the same cross-section, so all channel
+  resistances were scaled by the same constant. Flow fractions, outlet flow
+  rates for prescribed inlet flows, concentrations, optimizer objectives and
+  the published benchmark outcomes are unchanged. Only absolute resistance and
+  pressure values change, by a factor of about 5.62. The analytic validation
+  uses prescribed resistance grids, so its results are unchanged.

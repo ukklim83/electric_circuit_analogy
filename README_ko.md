@@ -284,3 +284,20 @@ python system4/electric_analogy_programming.py --optimizer slsqp
   `--n-starts`, `--maxiter`를 줄이십시오.
 - 정확한 현재 옵션은 `python electric_analogy_programming.py --help`로
   확인할 수 있습니다.
+
+## 변경 이력
+
+### v1.0.2
+
+- `codes/resistance.py`의 `rectangular()`와
+  `analytic_validation/analytic_validation_script.py`의 동일 함수에서 사각
+  채널 유체 저항 계수 `alpha`를 수정했습니다. 급수 보정항을 곱하던 것을
+  나누도록 바꾸었습니다:
+  `alpha = 12 (w/h) / [1 - (h/w)(192/pi^5) sum tanh(n pi w / 2h)/n^5]`
+  (Bruus 2008; Mortensen et al. 2005). 정사각 채널의 `alpha`는 기존 5.06에서
+  28.45(정확한 Hagen-Poiseuille 급수 값)로 바뀝니다.
+- 영향 범위: 네트워크의 모든 채널 단면이 같으므로 모든 채널 저항이 같은
+  상수배만큼 달라졌습니다. 유량 분배 비율, 지정 유입 유량에 대한 출구 유량,
+  농도, optimizer 목적함수, 공개된 benchmark 결과는 바뀌지 않습니다. 절대
+  저항값과 압력값만 약 5.62배 달라집니다. analytic validation은 지정된 저항
+  격자를 사용하므로 결과가 바뀌지 않습니다.

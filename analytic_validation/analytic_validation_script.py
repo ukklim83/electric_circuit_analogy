@@ -42,7 +42,7 @@ def rectangular(w, h, n):
     f = lambda n: (1 / (n**5)) * np.tanh(n * np.pi * w / (2 * h))
     g = lambda n: sum([f(i) for i in range(1, n, 2)])
 
-    alpha = 12 * (w / h) * (1 - (h / w) * ((192 / np.pi**5) * g(n)))
+    alpha = 12 * (w / h) / (1 - (h / w) * ((192 / np.pi**5) * g(n)))
     area = w * h
     return alpha, area
 
